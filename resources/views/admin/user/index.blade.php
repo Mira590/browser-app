@@ -115,21 +115,6 @@
                                     @error('role')<small class="text-danger">{{ $message }}</small>@enderror
                                 </div>
 
-                                <!-- Department -->
-                                <div class="col-md-6">
-                                    <label class="form-label fw-semibold">Department</label>
-                                    <div class="input-group">
-                                        <span class="input-group-text bg-light"><i class="bx bx-building"></i></span>
-                                        <select name="department_id" id="department_id" class="form-select" required>
-                                            <option value="">-- Select Department --</option>
-                                            @foreach ($dep as $depart)
-                                                <option value="{{ $depart->id }}">{{ $depart->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    @error('department_id')<small class="text-danger">{{ $message }}</small>@enderror
-                                </div>
-
                                 <!-- Bio -->
                                 <div class="col-md-6">
                                     <label class="form-label fw-semibold">Bio</label>
