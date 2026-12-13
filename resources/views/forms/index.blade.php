@@ -77,6 +77,7 @@
                                 <td>{{ $form->created_at->format('Y-m-d') }}</td>
                                 <td class="text-nowrap">
                                     <a class="btn btn-sm btn-outline-primary" href="{{ asset('forms/'.rawurlencode($form->file_path)) }}" download>Download</a>
+                                    <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.forms.edit', $form) }}">Edit</a>
                                     <form action="{{ route('admin.forms.destroy', $form) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this form?')">
                                         @csrf
                                         @method('DELETE')

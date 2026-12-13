@@ -1154,7 +1154,7 @@
             <button class="portal-tab" id="formsTab" type="button" role="tab" aria-selected="false"
                 aria-controls="formsPanel" tabindex="-1">Forms</button>
             <button class="portal-tab" id="guidanceTab" type="button" role="tab" aria-selected="false"
-                aria-controls="guidancePanel" tabindex="-1">Guidance Terminal</button>
+                aria-controls="guidancePanel" tabindex="-1">Information Technology contact Numbers</button>
         </div>
 
         <section class="portal-panel" id="applicationsPanel" role="tabpanel" aria-labelledby="applicationsTab">
@@ -1257,20 +1257,30 @@
                 </div>
             </div>
 
+            @php
+                $formCategoryLabels = [
+                    'operation' => 'Operation Department forms',
+                    'it' => 'IT Department forms',
+                    'hr' => 'HR Department forms',
+                ];
+            @endphp
+
             <div class="form-category-tabs" role="tablist" aria-label="Form categories">
                 @foreach ($formCategories as $category => $categoryLabel)
+                    @php($displayCategoryLabel = $formCategoryLabels[$category] ?? $categoryLabel)
                     <button class="form-category-tab" id="{{ $category }}FormsTab" type="button"
                         role="tab" data-form-tab data-category="{{ $category }}"
                         aria-selected="{{ $activeFormCategory === $category ? 'true' : 'false' }}"
                         aria-controls="{{ $category }}FormsPanel"
                         tabindex="{{ $activeFormCategory === $category ? '0' : '-1' }}">
-                        {{ $categoryLabel }}
+                        {{ $displayCategoryLabel }}
                         <span class="category-count">{{ $forms[$category]->total() }}</span>
                     </button>
                 @endforeach
             </div>
 
             @foreach ($formCategories as $category => $categoryLabel)
+                @php($displayCategoryLabel = $formCategoryLabels[$category] ?? $categoryLabel)
                 <section class="form-category-panel" id="{{ $category }}FormsPanel" role="tabpanel"
                     aria-labelledby="{{ $category }}FormsTab" @if ($activeFormCategory !== $category) hidden @endif>
                     @if ($forms[$category]->isNotEmpty())
@@ -1287,13 +1297,13 @@
                             @endforeach
                         </div>
                         @if ($forms[$category]->hasPages())
-                            <div class="pagination-wrapper" aria-label="{{ $categoryLabel }} pages">
+                            <div class="pagination-wrapper" aria-label="{{ $displayCategoryLabel }} pages">
                                 {{ $forms[$category]->appends(['formCategory' => $category])->links() }}
                             </div>
                         @endif
                     @else
                         <div class="empty-state">
-                            <strong>No {{ strtolower($categoryLabel) }} available yet</strong>
+                            <strong>No {{ strtolower($displayCategoryLabel) }} available yet</strong>
                             <span>Forms added to this category will appear here.</span>
                         </div>
                     @endif
@@ -1304,8 +1314,8 @@
         <section class="portal-panel" id="guidancePanel" role="tabpanel" aria-labelledby="guidanceTab" hidden>
             <div class="section-heading">
                 <div>
-                    <h1 class="section-title">Guidance Terminal</h1>
-                    <p class="section-description">information Technology  </p>
+                    <h1 class="section-title">Information Technology Contact Numbers</h1>
+                    <p class="section-description">Information Technology Contact Numbers</p>
                 </div>
             </div>
 

@@ -70,6 +70,8 @@ Route::middleware(['auth', 'verified', 'role:admin'])
 
         Route::get('/forms', [FormController::class, 'index'])->name('forms.index');
         Route::post('/forms', [FormController::class, 'store'])->name('forms.store');
+        Route::get('/forms/{downloadableForm}/edit', [FormController::class, 'edit'])->name('forms.edit');
+        Route::put('/forms/{downloadableForm}', [FormController::class, 'update'])->name('forms.update');
         Route::delete('/forms/{downloadableForm}', [FormController::class, 'destroy'])->name('forms.destroy');
      });
 // ITEMS (Admin + Superuser + User)

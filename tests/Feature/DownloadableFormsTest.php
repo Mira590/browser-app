@@ -30,7 +30,7 @@ it('allows admins to upload forms that appear on the welcome page', function () 
         $this->get(route('welcome.page'))
             ->assertOk()
             ->assertSee('Domain User Form')
-            ->assertSee('IT Forms')
+            ->assertSee('IT Department forms')
             ->assertDontSee('Client hostname:')
             ->assertDontSee('Your IP address:');
 
@@ -84,9 +84,9 @@ it('keeps forms in their selected category on the welcome page', function () {
 
     $this->get(route('welcome.page', ['formCategory' => 'it']))
         ->assertOk()
-        ->assertSee('Operation Forms')
-        ->assertSee('IT Forms')
-        ->assertSee('HR Forms')
+        ->assertSee('Operation Department forms')
+        ->assertSee('IT Department forms')
+        ->assertSee('HR Department forms')
         ->assertSee('IT Access Request')
         ->assertSee('data-category="it"', false)
         ->assertSee('aria-selected="true"', false);
@@ -142,6 +142,66 @@ it('paginates forms in the admin panel eight at a time', function () {
         ->assertOk()
         ->assertSee('Admin Form 9')
         ->assertDontSee('Admin Form 1');
+});
+
+it('allows admins to edit a form and replace its file', function () {
+    $this->actingAs(User::factory()->create([
+        'role' => 'admin',
+        'email_verified_at' => now(),
+    ]));
+
+    $formsDirectory = public_path('forms');
+    File::ensureDirectoryExists($formsDirectory);
+    $oldFilePath = $formsDirectory.'/existing-form.pdf';
+    File::put($oldFilePath, 'existing file');
+
+    $form = DownloadableForm::query()->create([
+        'title' => 'Old Form Name',
+        'file_path' => 'existing-form.pdf',
+        'category' => 'operation',
+    ]);
+
+    try {
+        $this->get(route('admin.forms.index'))
+            ->assertOk()
+            ->assertSee(route('admin.forms.edit', $form));
+
+        $this->get(route('admin.forms.edit', $form))
+            ->assertOk()
+            ->assertSee('Old Form Name')
+            ->assertSee('Replace file (optional)');
+
+        $this->put(route('admin.forms.update', $form), [
+            'title' => 'Updated Form Name',
+            'category' => 'hr',
+        ])->assertRedirect(route('admin.forms.index'));
+
+        $form->refresh();
+        $this->assertSame('Updated Form Name', $form->title);
+        $this->assertSame('hr', $form->category);
+        $this->assertSame('existing-form.pdf', $form->file_path);
+        $this->assertFileExists($oldFilePath);
+
+        $this->put(route('admin.forms.update', $form), [
+            'title' => 'Updated Form Name',
+            'category' => 'hr',
+            'file' => UploadedFile::fake()->create('updated-form.pdf', 10, 'application/pdf'),
+        ])->assertRedirect(route('admin.forms.index'));
+
+        $form->refresh();
+        $newFilePath = $formsDirectory.'/'.$form->file_path;
+
+        $this->assertSame('Updated Form Name', $form->title);
+        $this->assertSame('hr', $form->category);
+        $this->assertNotSame('existing-form.pdf', $form->file_path);
+        $this->assertFileExists($newFilePath);
+        $this->assertFileDoesNotExist($oldFilePath);
+    } finally {
+        File::delete($oldFilePath);
+        if (isset($form)) {
+            File::delete(public_path('forms/'.$form->file_path));
+        }
+    }
 });
 
 it('shows static guidance terminal support cards on the welcome page', function () {
