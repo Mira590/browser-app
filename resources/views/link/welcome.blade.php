@@ -1328,7 +1328,7 @@
                 <article class="card guidance-card">
                     <h3>System Administration </h3>
                     <p>Contact Number</p>
-                    <p> 1245,213,1223,1212</p>
+                    <p> 1245,1213,1223,1212</p>
                 </article>
                 <article class="card guidance-card">
                     <h3>Network Administration </h3>
