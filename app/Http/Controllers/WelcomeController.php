@@ -11,7 +11,7 @@ class WelcomeController extends Controller
 {
     public function index(Request $request)
     {
-        $link = Link::query()->orderBy('id')->paginate(8);
+        $link = Link::query()->orderBy('id')->paginate(10);
         $sliders = Slider::latest()->get();
         $formCategories = DownloadableForm::CATEGORIES;
         $requestedFormCategory = $request->query('formCategory');
