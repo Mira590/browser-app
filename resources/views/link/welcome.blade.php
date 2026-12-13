@@ -1314,7 +1314,7 @@
         <section class="portal-panel" id="guidancePanel" role="tabpanel" aria-labelledby="guidanceTab" hidden>
             <div class="section-heading">
                 <div>
-                    <h1 class="section-title">Information Technology Contact Numbers</h1>
+
                     <p class="section-description">Information Technology Contact Numbers</p>
                 </div>
             </div>
