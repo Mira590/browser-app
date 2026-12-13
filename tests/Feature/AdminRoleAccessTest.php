@@ -43,13 +43,19 @@ it('keeps browser settings and user management available to admins', function ()
         ->assertOk()
         ->assertSee('Browser Settings')
         ->assertSee('User Management')
-        ->assertSee('Create User');
+        ->assertSee('Create User')
+        ->assertDontSee('dark-mode-icon', false)
+        ->assertDontSee('id="lightmode"', false)
+        ->assertDontSee('id="darkmode"', false);
 
     $this->get(route('admin.link'))->assertOk();
     $this->get(route('admin.slider'))->assertOk();
     $this->get(route('admin.forms.index'))->assertOk();
     $this->get(route('admin.userIndex'))->assertOk();
-    $this->get(route('admin.allUsers'))->assertOk();
+    $this->get(route('admin.allUsers'))
+        ->assertOk()
+        ->assertDontSee('id="lightmode"', false)
+        ->assertDontSee('id="darkmode"', false);
 });
 
 it('allows superusers to update only their own profile and password', function () {

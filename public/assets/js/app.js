@@ -2,35 +2,20 @@ $(function() {
 	"use strict";
 
 	function syncThemeControls(theme) {
-		$(".dark-mode-icon i").attr("class", theme === "dark-theme" ? "bx bx-sun" : "bx bx-moon");
-		$("#lightmode").prop("checked", theme === "light-theme");
-		$("#darkmode").prop("checked", theme === "dark-theme");
 		$("#semidark").prop("checked", theme === "semi-dark");
 		$("#minimaltheme").prop("checked", theme === "minimal-theme");
 	}
 
 	function setDisplayTheme(theme) {
-		$("html").removeClass("light-theme dark-theme semi-dark minimal-theme").addClass(theme);
+		$("html").removeClass("semi-dark minimal-theme").addClass(theme);
 		window.localStorage.setItem("browser-app.admin-theme", theme);
 		syncThemeControls(theme);
 	}
 
-	var activeTheme = ["light-theme", "dark-theme", "semi-dark", "minimal-theme"].find(function(theme) {
+	var activeTheme = ["semi-dark", "minimal-theme"].find(function(theme) {
 		return $("html").hasClass(theme);
 	}) || "semi-dark";
 	syncThemeControls(activeTheme);
-
-	$(".dark-mode").on("click", function() {
-		setDisplayTheme($("html").hasClass("dark-theme") ? "light-theme" : "dark-theme");
-	});
-
-	$("#lightmode").on("change", function() {
-		setDisplayTheme("light-theme");
-	});
-
-	$("#darkmode").on("change", function() {
-		setDisplayTheme("dark-theme");
-	});
 
 	$("#semidark").on("change", function() {
 		setDisplayTheme("semi-dark");

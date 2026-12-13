@@ -7,12 +7,15 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<script>
 		(function () {
-			var themes = ["light-theme", "dark-theme", "semi-dark", "minimal-theme"];
-			var savedTheme = window.localStorage.getItem("browser-app.admin-theme");
+			var themes = ["semi-dark", "minimal-theme"];
+			var themeKey = "browser-app.admin-theme";
+			var savedTheme = window.localStorage.getItem(themeKey);
 
 			if (themes.indexOf(savedTheme) !== -1) {
-				document.documentElement.classList.remove("light-theme", "dark-theme", "semi-dark", "minimal-theme");
+				document.documentElement.classList.remove("semi-dark", "minimal-theme");
 				document.documentElement.classList.add(savedTheme);
+			} else if (savedTheme !== null) {
+				window.localStorage.removeItem(themeKey);
 			}
 		})();
 	</script>
@@ -33,7 +36,6 @@
 	<link href='{{asset("assets/css/app.css")}}' rel="stylesheet">
 	<link href='{{asset("assets/css/icons.css")}}' rel="stylesheet">
 	<!-- Theme Style CSS -->
-	<link rel="stylesheet" href='{{asset("assets/css/dark-theme.css")}}' />
 	<link rel="stylesheet" href='{{asset("assets/css/semi-dark.css")}}' />
 	<link rel="stylesheet" href='{{asset("assets/css/header-colors.css")}}' />
 	<script src="{{ asset('js/sweetalert2.js') }}"></script>
