@@ -8,6 +8,7 @@ use App\Http\Requests\UserRequest;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
@@ -43,7 +44,28 @@ class UserController extends Controller
     }
 
     public function Profile(){
-        return view('admin.user.profile');
+        $user = auth()->user();
+
+        return view('admin.user.profile', compact('user'));
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'first_name' => ['required', 'string', 'max:255'],
+            'last_name' => ['nullable', 'string', 'max:255'],
+            'username' => ['required', 'string', 'max:255', Rule::unique('users', 'username')->ignore($user->id)],
+            'job_title' => ['required', 'string', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'azbid' => ['nullable', 'string', 'max:255'],
+            'bio' => ['nullable', 'string'],
+        ]);
+
+        $user->update($validated);
+
+        return redirect()->route('admin.Profile')->with('success', 'Profile updated successfully!');
     }
 
     public function index()

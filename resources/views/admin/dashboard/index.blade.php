@@ -407,7 +407,7 @@
                     <section class="dashboard-content-card">
                         <header class="dashboard-content-card-header">
                             <h3>Recent applications</h3>
-                            @if ($isAdmin)
+                            @if ($canManageBrowserSettings)
                                 <a href="{{ route('admin.link.list') }}">View all</a>
                             @else
                                 <a href="{{ route('welcome.page') }}">Open portal</a>
@@ -449,7 +449,7 @@
                     <section class="dashboard-content-card">
                         <header class="dashboard-content-card-header">
                             <h3>Recently added forms</h3>
-                            @if ($isAdmin)
+                            @if ($canManageBrowserSettings)
                                 <a href="{{ route('admin.forms.index') }}">Manage forms</a>
                             @else
                                 <a href="{{ route('welcome.page', ['formsPage' => 1]) }}">Browse forms</a>
@@ -493,7 +493,7 @@
                         <i class="bx bx-globe" aria-hidden="true"></i>
                         <span>Browse applications and forms</span>
                     </a>
-                    @if ($isAdmin)
+                    @if ($canManageBrowserSettings)
                         <a class="dashboard-quick-link" href="{{ route('admin.link') }}">
                             <i class="bx bx-plus-circle" aria-hidden="true"></i>
                             <span>Add an application</span>
@@ -506,6 +506,8 @@
                             <i class="bx bx-images" aria-hidden="true"></i>
                             <span>Update portal banners</span>
                         </a>
+                    @endif
+                    @if ($isAdmin)
                         <a class="dashboard-quick-link" href="{{ route('admin.allUsers') }}">
                             <i class="bx bx-group" aria-hidden="true"></i>
                             <span>Manage team members</span>

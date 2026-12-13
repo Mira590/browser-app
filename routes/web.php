@@ -51,9 +51,19 @@ Route::middleware(['auth', 'verified', 'role:admin'])
         Route::get('/edit/{id}', [UserController::class, 'edit'])->name('editUser');
         Route::put('/update/{id}', [UserController::class, 'update'])->name('updateUser');
         Route::delete('/user/{id}', [UserController::class, 'destroy'])->name('userDelete');
+    });
+
+// Account and browser settings are available to admins and superusers.
+Route::middleware(['auth', 'verified', 'role:admin,superuser'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
         Route::get('/change-password', [UserController::class, 'change'])->name('change-password');
         Route::post('/change-password', [UserController::class, 'updatepassword'])->name('updatepassword');
         Route::get('/Profile', [UserController::class, 'Profile'])->name('Profile');
+
+        Route::patch('/Profile', [UserController::class, 'updateProfile'])->name('updateProfile');
+
         Route::get('/link', [LinkController::class, 'index'])->name('link');
         Route::get('/linklist', [LinkController::class, 'list'])->name('link.list');
         Route::post('/store-link', [LinkController::class, 'store'])->name('store.link');

@@ -65,6 +65,91 @@
                     </div> <!-- card-body -->
                 </div> <!-- card -->
 
+                <div class="card shadow-sm border-0 rounded-4 mt-4">
+                    <div class="card-header bg-white border-0 pt-4">
+                        <h4 class="fw-bold mb-0">Profile Settings</h4>
+                        <p class="text-muted small mb-0">Update your personal information.</p>
+                    </div>
+                    <div class="card-body p-4">
+                        @if (session('success'))
+                            <div class="alert alert-success" role="status">{{ session('success') }}</div>
+                        @endif
+
+                        <form method="POST" action="{{ route('admin.updateProfile') }}">
+                            @csrf
+                            @method('PATCH')
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="profileFirstName" class="form-label">First name</label>
+                                    <input id="profileFirstName" name="first_name" type="text" class="form-control"
+                                        value="{{ old('first_name', $user->first_name) }}" maxlength="255" required>
+                                    @error('first_name')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="profileLastName" class="form-label">Last name</label>
+                                    <input id="profileLastName" name="last_name" type="text" class="form-control"
+                                        value="{{ old('last_name', $user->last_name) }}" maxlength="255">
+                                    @error('last_name')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="profileUsername" class="form-label">Username</label>
+                                    <input id="profileUsername" name="username" type="text" class="form-control"
+                                        value="{{ old('username', $user->username) }}" maxlength="255" required>
+                                    @error('username')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="profileJobTitle" class="form-label">Position</label>
+                                    <input id="profileJobTitle" name="job_title" type="text" class="form-control"
+                                        value="{{ old('job_title', $user->job_title) }}" maxlength="255" required>
+                                    @error('job_title')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="profilePhone" class="form-label">Phone</label>
+                                    <input id="profilePhone" name="phone" type="text" class="form-control"
+                                        value="{{ old('phone', $user->phone) }}" maxlength="20">
+                                    @error('phone')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="profileAzbid" class="form-label">AZB Number</label>
+                                    <input id="profileAzbid" name="azbid" type="text" class="form-control"
+                                        value="{{ old('azbid', $user->azbid) }}" maxlength="255">
+                                    @error('azbid')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="profileBio" class="form-label">Bio</label>
+                                    <textarea id="profileBio" name="bio" class="form-control" rows="3">{{ old('bio', $user->bio) }}</textarea>
+                                    @error('bio')
+                                        <div class="text-danger small">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-12 text-end">
+                                    <button type="submit" class="btn btn-primary">Save profile</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>

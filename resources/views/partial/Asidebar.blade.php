@@ -19,33 +19,36 @@
         </li>
 
 
-        <!-- User Management - Admin Only -->
-        <li>
-            <a href="javascript:;" class="has-arrow">
-                <div class="parent-icon"><i class="bx bx-user"></i></div>
-                <div class="menu-title">User Management</div>
-            </a>
-            <ul>
-                <li><a href="{{ route('admin.userIndex') }}"><i class='bx bx-user-plus'></i>Create User</a></li>
-                <li><a href="{{ route('admin.allUsers') }}"><i class='bx bx-menu'></i>All Users</a></li>
-            </ul>
-        </li>
+        @if (auth()->user()->isAdmin())
+            <li>
+                <a href="javascript:;" class="has-arrow">
+                    <div class="parent-icon"><i class="bx bx-user"></i></div>
+                    <div class="menu-title">User Management</div>
+                </a>
+                <ul>
+                    <li><a href="{{ route('admin.userIndex') }}"><i class='bx bx-user-plus'></i>Create User</a></li>
+                    <li><a href="{{ route('admin.allUsers') }}"><i class='bx bx-menu'></i>All Users</a></li>
+                </ul>
+            </li>
+        @endif
 
-        <li>
-            <a href="javascript:;" class="has-arrow">
-                <div class="parent-icon"><i class='bx bx-folder'></i></div>
-                <div class="menu-title">Browser Settings</div>
-            </a>
-            <ul>
+        @if (auth()->user()->isAdmin() || auth()->user()->isSuperuser())
+            <li>
+                <a href="javascript:;" class="has-arrow">
+                    <div class="parent-icon"><i class='bx bx-folder'></i></div>
+                    <div class="menu-title">Browser Settings</div>
+                </a>
+                <ul>
 
-                <li><a href="{{ route('admin.link') }}"><i class='bx bx-plus-circle'></i>Create Link</a></li>
-                <li><a href="{{ route('admin.link.list') }}"><i class='bx bx-menu'></i>All links</a></li>
-                <li><a href="{{ route('admin.slider') }}"><i class='bx bx-plus-circle'></i>Create Slider</a></li>
-                <li><a href="{{ route('admin.slider.list') }}"><i class='bx bx-menu'></i>All Sliders</a></li>
-                <li><a href="{{ route('admin.forms.index') }}"><i class='bx bx-file'></i>Manage Forms</a></li>
+                    <li><a href="{{ route('admin.link') }}"><i class='bx bx-plus-circle'></i>Create Link</a></li>
+                    <li><a href="{{ route('admin.link.list') }}"><i class='bx bx-menu'></i>All links</a></li>
+                    <li><a href="{{ route('admin.slider') }}"><i class='bx bx-plus-circle'></i>Create Slider</a></li>
+                    <li><a href="{{ route('admin.slider.list') }}"><i class='bx bx-menu'></i>All Sliders</a></li>
+                    <li><a href="{{ route('admin.forms.index') }}"><i class='bx bx-file'></i>Manage Forms</a></li>
 
-            </ul>
-        </li>
+                </ul>
+            </li>
+        @endif
 
 
 

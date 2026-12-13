@@ -34,6 +34,20 @@ test('users can authenticate using the login screen', function () {
     $response->assertRedirect(route('admin.dashboard'));
 });
 
+test('disabled users can not authenticate using the login screen', function () {
+    $user = User::factory()->create([
+        'status' => '0',
+    ]);
+
+    $this->post(route('admin.login.store'), [
+        'username' => $user->username,
+        'password' => 'password',
+    ])
+        ->assertSessionHasErrors('username');
+
+    $this->assertGuest();
+});
+
 test('users can not authenticate with invalid password', function () {
     $user = User::factory()->create();
 

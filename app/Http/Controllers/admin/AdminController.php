@@ -21,6 +21,7 @@ class AdminController extends Controller
     {
         $user = auth()->user();
         $isAdmin = $user->isAdmin();
+        $canManageBrowserSettings = $isAdmin || $user->isSuperuser();
 
         $stats = [
             [
@@ -29,7 +30,7 @@ class AdminController extends Controller
                 'description' => 'Portal shortcuts',
                 'icon' => 'bx-grid-alt',
                 'tone' => 'blue',
-                'url' => $isAdmin ? route('admin.link.list') : route('welcome.page'),
+                'url' => $canManageBrowserSettings ? route('admin.link.list') : route('welcome.page'),
             ],
             [
                 'label' => 'Downloadable forms',
@@ -37,7 +38,7 @@ class AdminController extends Controller
                 'description' => 'Available to your team',
                 'icon' => 'bx-file',
                 'tone' => 'green',
-                'url' => $isAdmin ? route('admin.forms.index') : route('welcome.page'),
+                'url' => $canManageBrowserSettings ? route('admin.forms.index') : route('welcome.page'),
             ],
             [
                 'label' => 'Sliders',
@@ -45,7 +46,7 @@ class AdminController extends Controller
                 'description' => 'Portal banner slides',
                 'icon' => 'bx-images',
                 'tone' => 'orange',
-                'url' => $isAdmin ? route('admin.slider.list') : route('welcome.page'),
+                'url' => $canManageBrowserSettings ? route('admin.slider.list') : route('welcome.page'),
             ],
             [
                 'label' => 'Team members',
@@ -60,7 +61,7 @@ class AdminController extends Controller
         $recentLinks = Link::query()->latest()->take(5)->get();
         $recentForms = DownloadableForm::query()->latest()->take(5)->get();
 
-        return view('admin.dashboard.index', compact('user', 'isAdmin', 'stats', 'recentLinks', 'recentForms'));
+        return view('admin.dashboard.index', compact('user', 'isAdmin', 'canManageBrowserSettings', 'stats', 'recentLinks', 'recentForms'));
     }
 
     /**
