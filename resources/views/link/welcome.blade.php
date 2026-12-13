@@ -1289,7 +1289,7 @@
                                 <article class="card">
                                     <div aria-hidden="true" style="font-size: 42px; margin-bottom: 12px;">📄</div>
                                     <h3>{{ $form['name'] }}</h3>
-                                    <p class="form-file-type">{{ $form['extension'] }} document</p>
+                                    
                                     <div class="btn">
                                         <a class="open" href="{{ $form['url'] }}" download>Download</a>
                                     </div>
