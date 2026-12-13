@@ -1259,9 +1259,9 @@
 
             @php
                 $formCategoryLabels = [
-                    'operation' => 'Operation Department forms',
-                    'it' => 'IT Department forms',
-                    'hr' => 'HR Department forms',
+                    'operation' => 'Operation Department Forms',
+                    'it' => 'IT Department Forms',
+                    'hr' => 'HR Department Forms',
                 ];
             @endphp
 
