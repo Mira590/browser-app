@@ -1305,23 +1305,23 @@
             <div class="section-heading">
                 <div>
                     <h1 class="section-title">Guidance Terminal</h1>
-                    <p class="section-description">Support contacts for common system and account issues.</p>
+                    <p class="section-description">information Technology  </p>
                 </div>
             </div>
 
             <div class="grid">
                 <article class="card guidance-card">
                     <h3>Database Administration </h3>
-                    <p> Contact Number: 1217,1233,1232</p>
+                    <p> Contact Number:1219,1218,1217,1233,1232</p>
                 </article>
                 <article class="card guidance-card">
                     <h3>System Administration </h3>
                     <p>Contact Number</p>
-                    <p>  1213,1223,1212</p>
+                    <p> 1245,213,1223,1212</p>
                 </article>
                 <article class="card guidance-card">
                     <h3>Network Administration </h3>
-                    <p> Contact Number: 1215,1216 1230</p>
+                    <p> Contact Number:1214,1215,1216 1230</p>
                 </article>
                 <article class="card guidance-card">
                     <h3>IT Help Desk </h3>
