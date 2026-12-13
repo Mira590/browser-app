@@ -1312,7 +1312,8 @@
             <div class="grid">
                 <article class="card guidance-card">
                     <h3>Database Administration </h3>
-                    <p> Contact Number:1219,1218,1217,1233,1232</p>
+                    <p>Contact Number</p>
+                    <p> 1219,1218,1217,1233,1232</p>
                 </article>
                 <article class="card guidance-card">
                     <h3>System Administration </h3>
@@ -1321,15 +1322,18 @@
                 </article>
                 <article class="card guidance-card">
                     <h3>Network Administration </h3>
-                    <p> Contact Number:1214,1215,1216 1230</p>
+                    <p>Contact Number</p>
+                    <p> 1214,1215,1216 1230</p>
                 </article>
                 <article class="card guidance-card">
                     <h3>IT Help Desk </h3>
-                    <p> Contact Number: 1226,1224,1225,1227,1229</p>
+                    <p>Contact Number</p>
+                    <p>  1226,1224,1225,1227,1229</p>
                 </article>
                  <article class="card guidance-card">
                     <h3>IT ATM Support </h3>
-                    <p> Contact Number: 1235,1236,1237,1243</p>
+                    <p>Contact Number</p>
+                    <p> 1235,1236,1237,1243</p>
                 </article>
             </div>
         </section>
