@@ -22,7 +22,7 @@ class WelcomeController extends Controller
             $paginator = DownloadableForm::query()
                 ->where('category', $category)
                 ->latest()
-                ->paginate(8, ['*'], $category.'FormsPage')
+                ->paginate(10, ['*'], $category.'FormsPage')
                 ->through(function ($form) {
                     return [
                         'name' => $form->title,

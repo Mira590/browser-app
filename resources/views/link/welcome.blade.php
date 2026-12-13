@@ -1311,11 +1311,11 @@
 
             <div class="grid">
                 <article class="card guidance-card">
-                    <h3>ICBA System Supports </h3>
+                    <h3>Database Section </h3>
                     <p>For ICBA system Support, Dial  1217, 1233, or 1232 EXT#.</p>
                 </article>
                 <article class="card guidance-card">
-                    <h3>System Admin </h3>
+                    <h3>System Admin section </h3>
                     <p>For system Support, call 1213,1223or 1212 .</p>
                 </article>
                 <article class="card guidance-card">
@@ -1323,11 +1323,11 @@
                     <p>For network-related issues, call 1215,1216 1230 .</p>
                 </article>
                 <article class="card guidance-card">
-                    <h3>IT Support</h3>
+                    <h3>IT Support section</h3>
                     <p>For IT support, please contact ,1226,1225,1224,1227</p>
                 </article>
                  <article class="card guidance-card">
-                    <h3>IT ATM</h3>
+                    <h3>IT ATM section</h3>
                     <p>For IT support, please contact ,1236,1240</p>
                 </article>
             </div>
