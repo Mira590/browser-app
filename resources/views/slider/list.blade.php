@@ -70,12 +70,7 @@
 
 @endsection
 
-@section('scripts')
-<script src="{{ asset('js/jquery-3.7.1.min.js') }}"></script>
-<script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
-<script src="{{ asset('js/sweetalert2.js') }}"></script>
-
-
+@push('scripts')
 <script>
 $(document).ready(function () {
     $(document).on('click', '.editBtn', function () {
@@ -147,5 +142,4 @@ $(document).ready(function () {
     });
 });
 </script>
-
-@endsection
+@endpush

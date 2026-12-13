@@ -65,7 +65,9 @@
     </div>
 </div>
 
-<script src="{{ asset('js/jquery-3.7.1.min.js') }}"></script>
+@endsection
+
+@push('scripts')
 <script>
 $('#sliderForm').on('submit', function(e) {
     e.preventDefault();
@@ -104,5 +106,4 @@ $('#sliderForm').on('submit', function(e) {
     });
 });
 </script>
-
-@endsection
+@endpush

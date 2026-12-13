@@ -1,5 +1,45 @@
 $(function() {
 	"use strict";
+
+	function syncThemeControls(theme) {
+		$(".dark-mode-icon i").attr("class", theme === "dark-theme" ? "bx bx-sun" : "bx bx-moon");
+		$("#lightmode").prop("checked", theme === "light-theme");
+		$("#darkmode").prop("checked", theme === "dark-theme");
+		$("#semidark").prop("checked", theme === "semi-dark");
+		$("#minimaltheme").prop("checked", theme === "minimal-theme");
+	}
+
+	function setDisplayTheme(theme) {
+		$("html").removeClass("light-theme dark-theme semi-dark minimal-theme").addClass(theme);
+		window.localStorage.setItem("browser-app.admin-theme", theme);
+		syncThemeControls(theme);
+	}
+
+	var activeTheme = ["light-theme", "dark-theme", "semi-dark", "minimal-theme"].find(function(theme) {
+		return $("html").hasClass(theme);
+	}) || "semi-dark";
+	syncThemeControls(activeTheme);
+
+	$(".dark-mode").on("click", function() {
+		setDisplayTheme($("html").hasClass("dark-theme") ? "light-theme" : "dark-theme");
+	});
+
+	$("#lightmode").on("change", function() {
+		setDisplayTheme("light-theme");
+	});
+
+	$("#darkmode").on("change", function() {
+		setDisplayTheme("dark-theme");
+	});
+
+	$("#semidark").on("change", function() {
+		setDisplayTheme("semi-dark");
+	});
+
+	$("#minimaltheme").on("change", function() {
+		setDisplayTheme("minimal-theme");
+	});
+
 	new PerfectScrollbar(".header-message-list"), new PerfectScrollbar(".header-notifications-list"),
 
 
@@ -17,18 +57,6 @@ $(function() {
 		
 
 
-
-		$(".dark-mode").on("click", function() {
-
-			if($(".dark-mode-icon i").attr("class") == 'bx bx-sun') {
-				$(".dark-mode-icon i").attr("class", "bx bx-moon");
-				$("html").attr("class", "light-theme")
-			} else {
-				$(".dark-mode-icon i").attr("class", "bx bx-sun");
-				$("html").attr("class", "dark-theme")
-			}
-
-		}), 
 
 		
 		$(".toggle-icon").click(function() {
@@ -81,14 +109,6 @@ $(function() {
 			$(".switcher-wrapper").toggleClass("switcher-toggled")
 		}), $(".close-switcher").on("click", function() {
 			$(".switcher-wrapper").removeClass("switcher-toggled")
-		}), $("#lightmode").on("click", function() {
-			$("html").attr("class", "light-theme")
-		}), $("#darkmode").on("click", function() {
-			$("html").attr("class", "dark-theme")
-		}), $("#semidark").on("click", function() {
-			$("html").attr("class", "semi-dark")
-		}), $("#minimaltheme").on("click", function() {
-			$("html").attr("class", "minimal-theme")
 		}), $("#headercolor1").on("click", function() {
 			$("html").addClass("color-header headercolor1"), $("html").removeClass("headercolor2 headercolor3 headercolor4 headercolor5 headercolor6 headercolor7 headercolor8")
 		}), $("#headercolor2").on("click", function() {
