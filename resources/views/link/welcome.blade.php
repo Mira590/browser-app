@@ -1338,7 +1338,7 @@
     </div>
 
     <div class="footer">
-    © 2026 Azizi Bank Welcome Portal (AZB Form) |  Developed by Mirajan Najmezada | Maintained by the IT Department
+    © 2026 Azizi Bank hub(AZB Form) |  Developed by Mirajan Najmezada | Maintained by the IT Department
     </div>
     <div class="status-message" id="statusMessage" role="status" aria-live="polite" hidden></div>
 
